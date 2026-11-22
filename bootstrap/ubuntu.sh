@@ -8,10 +8,12 @@ confirm() {
 
 echo "Ubuntu bootstrap"
 
-if confirm "Install base packages, build tools, Zsh, and Kitty?"; then
+if confirm "Install base packages, build tools, Zsh, Kitty, and btop?"; then
   sudo apt update
+  # Use Ubuntu's btop so GPU monitoring can access the system driver libraries.
   sudo apt install -y \
     build-essential \
+    btop \
     curl \
     ca-certificates \
     git \
