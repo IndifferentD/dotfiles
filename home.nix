@@ -42,6 +42,13 @@ in
     nerd-fonts.jetbrains-mono
   ];
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+    persistent = true;
+  };
+
   programs.home-manager.enable = true;
   fonts.fontconfig.enable = true;
 }
