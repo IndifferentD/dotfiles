@@ -11,6 +11,8 @@ in
     ++ builtins.map (name: ./modules/programs + "/${name}") programNames;
 
   home.stateVersion = "26.05";
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   home.packages = with pkgs; [
     # Terminal and development tools without separate configuration.
     fastfetch
