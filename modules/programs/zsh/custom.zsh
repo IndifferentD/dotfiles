@@ -22,6 +22,8 @@ bindkey -M viins '\es' sesh-sessions
   export FZF_DEFAULT_OPTS="${(j: :)opts}${opts:+ }--color=base16,fg:-1,bg:-1,preview-fg:-1,preview-bg:-1"
 }
 
+eval "$(fnm env --shell zsh)"
+
 [[ -f "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
 
 codex() {

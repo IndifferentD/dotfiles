@@ -33,7 +33,7 @@ in
     detect-it-easy
 
     # Languages.
-    nodejs
+    fnm
     bun
 
     # Infrastructure.
