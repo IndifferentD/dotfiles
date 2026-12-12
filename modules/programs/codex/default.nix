@@ -5,8 +5,7 @@
 
   programs.codex = {
     enable = true;
-    # The package is installed below with the system bwrap wrapper.
-    package = null;
+    package = codexPackage;
     mutableSettings = true;
     settings = {
       approvals_reviewer = "auto_review";
@@ -18,21 +17,5 @@
     };
   };
 
-  home.packages = [
-    (pkgs.symlinkJoin {
-      name = "codex-system-bwrap-${codexPackage.version}";
-      paths = [ codexPackage pkgs.rtk pkgs.openspec ];
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        # Prefer Ubuntu's bwrap, whose path matches its AppArmor profile.
-        # Codex added /usr/bin/bwrap preference, then switched to PATH lookup:
-        # https://github.com/openai/codex/pull/14963
-        # https://github.com/openai/codex/pull/15791
-        rm "$out/bin/codex"
-        makeWrapper ${codexPackage}/bin/codex "$out/bin/codex" \
-          --prefix PATH : "/usr/bin:${pkgs.lib.makeBinPath [ pkgs.ripgrep pkgs.bubblewrap ]}"
-      '';
-      inherit (codexPackage) meta;
-    })
-  ];
+  home.packages = [ pkgs.rtk pkgs.openspec ];
 }
