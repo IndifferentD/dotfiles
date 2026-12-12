@@ -34,13 +34,20 @@ can access the system driver libraries.
 Chrome uses Google's official `.deb` package (amd64 or arm64), which adds its
 apt repository for updates; Telegram uses the official `telegram-desktop` Snap.
 Log out
-and back in so the new shell, Nix, and group membership are available. Then
+and back in so the new shell, Nix, and group membership are available. From
+the repository, configure the Numtide and nix-community binary caches and
 apply the Home Manager profile:
 
 ```bash
+./scripts/setup-nix-caches.sh
 nix run github:nix-community/home-manager/master -- \
   switch --flake "path:$HOME/dotfiles#personal"
 ```
+
+Run the cache setup on each machine that uses these dotfiles and again after
+changing `nix/binary-caches.conf`. It uses `sudo` to install the file under
+`/etc/nix` and restarts the Nix daemon when there are changes to apply. Run it
+once any active Nix builds have finished.
 
 If you installed niri, select **Niri** in GDM. DMS starts with niri, and GNOME
 remains available from the same session picker.
