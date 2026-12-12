@@ -1,11 +1,11 @@
-{ codexPackage, lib, pkgs, ... }:
+{ lib, llmAgentPackages, pkgs, ... }:
 
 {
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "rtk";
 
   programs.codex = {
     enable = true;
-    package = codexPackage;
+    package = llmAgentPackages.codex;
     mutableSettings = true;
     settings = {
       approvals_reviewer = "auto_review";

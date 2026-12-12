@@ -27,7 +27,7 @@
 
           extraSpecialArgs = {
             inherit system neovim-nightly profile crit;
-            codexPackage = llm-agents.packages.${system}.codex;
+            llmAgentPackages = llm-agents.packages.${system};
           };
 
           modules = [

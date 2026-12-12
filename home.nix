@@ -1,4 +1,4 @@
-{ pkgs, crit, system, ... }:
+{ pkgs, crit, llmAgentPackages, system, ... }:
 
 let
   programEntries = builtins.readDir ./modules/programs;
@@ -28,6 +28,11 @@ in
     wl-clipboard
     # Image processing tools used by image.nvim to display Pele diagrams.
     imagemagick
+
+    # Agent interfaces.
+    llmAgentPackages.bb-app
+    llmAgentPackages.t3code
+    llmAgentPackages.t3code-desktop
 
     # Reverse engineering tools.
     detect-it-easy
