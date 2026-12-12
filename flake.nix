@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     crit.url = "github:tomasz-tomczyk/crit";
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -15,7 +16,7 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, neovim-nightly, crit, ... }:
+    { nixpkgs, home-manager, neovim-nightly, crit, llm-agents, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -26,6 +27,7 @@
 
           extraSpecialArgs = {
             inherit system neovim-nightly profile crit;
+            codexPackage = llm-agents.packages.${system}.codex;
           };
 
           modules = [
