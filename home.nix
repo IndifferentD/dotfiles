@@ -26,6 +26,8 @@ in
     gnutar
     curl
     wl-clipboard
+    # Neovim uses inotifywait to notify language servers of external file changes.
+    inotify-tools
     # Image processing tools used by image.nvim to display Pele diagrams.
     imagemagick
 
