@@ -16,6 +16,7 @@ commands=(
   go
   golangci-lint
   kubectl
+  gcx
   gh
   sesh
   atuin

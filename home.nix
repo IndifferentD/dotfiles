@@ -25,6 +25,7 @@ in
     tree-sitter
     gnutar
     curl
+    forgejo-cli
     wl-clipboard
     # Neovim uses inotifywait to notify language servers of external file changes.
     inotify-tools
@@ -46,6 +47,7 @@ in
     # Infrastructure.
     kubectl
     k9s
+    gcx
     postgresql
 
     nerd-fonts.jetbrains-mono
