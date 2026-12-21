@@ -26,23 +26,23 @@ eval "$(fnm env --shell zsh)"
 
 [[ -f "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
 
-# codex() {
-#   local proxy="${CODEX_PROXY:-}"
-#
-#   if [[ -n "$proxy" ]]; then
-#     ALL_PROXY="$proxy" \
-#     HTTPS_PROXY="$proxy" \
-#     HTTP_PROXY="$proxy" \
-#     NO_PROXY="localhost,127.0.0.1,::1" \
-#     command codex "$@"
-#   else
-#     printf 'CODEX_PROXY is not set. Run Codex without proxy? [y/N] '
-#     read -r reply
-#
-#     if [[ "$reply" == [yY] ]]; then
-#       command codex "$@"
-#     else
-#       return 1
-#     fi
-#   fi
-# }
+codex() {
+  local proxy="${CODEX_PROXY:-}"
+
+  if [[ -n "$proxy" ]]; then
+    ALL_PROXY="$proxy" \
+    HTTPS_PROXY="$proxy" \
+    HTTP_PROXY="$proxy" \
+    NO_PROXY="localhost,127.0.0.1,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12" \
+    command codex "$@"
+  else
+    printf 'CODEX_PROXY is not set. Run Codex without proxy? [y/N] '
+    read -r reply
+
+    if [[ "$reply" == [yY] ]]; then
+      command codex "$@"
+    else
+      return 1
+    fi
+  fi
+}
